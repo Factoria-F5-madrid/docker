@@ -1,9 +1,6 @@
 # Predicción de notas con Docker
 
-Este proyecto empaqueta en una imagen Docker un modelo de regresión lineal de
-scikit-learn. Al iniciar el contenedor, `predict.py` carga el modelo guardado
-en `linear_regression_model.pkl`, predice una nota según las horas de estudio
-indicadas y muestra el resultado en la terminal.
+Este proyecto empaqueta en una imagen Docker un modelo de regresión lineal de scikit-learn. Al iniciar el contenedor, `predict.py` carga el modelo guardado en `linear_regression_model.pkl`, predice una nota según las horas de estudio indicadas y muestra el resultado en la terminal.
 
 ## Requisitos
 
@@ -18,8 +15,7 @@ docker build -t python-docker-image .
 ```
 
 El `Dockerfile` usa Python 3.10.12, instala las dependencias de
-`requirements.txt` y copia los archivos del proyecto a `/app` dentro de la
-imagen.
+`requirements.txt` y copia los archivos del proyecto a `/app` dentro de la imagen.
 
 ## Ejecutar la predicción
 
@@ -27,12 +23,9 @@ imagen.
 docker run --rm python-docker-image
 ```
 
-La opción `--rm` elimina automáticamente el contenedor cuando termina el script.
-La imagen no se elimina y puedes volver a usarla.
+La opción `--rm` elimina automáticamente el contenedor cuando termina el script. La imagen no se elimina y puedes volver a usarla.
 
-El comando predeterminado de la imagen ejecuta `python predict.py`. Si no se
-indica ninguna variable, utiliza `7.0` horas. Para pasar otro valor, define
-`STUDY_HOURS` al ejecutar el contenedor:
+El comando predeterminado de la imagen ejecuta `python predict.py`. Si no se indica ninguna variable, utiliza `7.0` horas. Para pasar otro valor, define `STUDY_HOURS` al ejecutar el contenedor:
 
 ```bash
 docker run --rm -e STUDY_HOURS=8 python-docker-image
@@ -40,16 +33,6 @@ docker run --rm -e STUDY_HOURS=8 python-docker-image
 
 El valor debe ser un número válido, por ejemplo `8` o `7.5`.
 
-## Ejecutar `test.py`
-
-Para ejecutar el script de prueba en un contenedor separado:
-
-```bash
-docker run --rm python-docker-image python test.py
-```
-
-Este script imprime un saludo y un ejemplo de suma. No es una suite de pruebas
-automatizadas.
 
 ## Publicar la imagen en Docker Hub
 
