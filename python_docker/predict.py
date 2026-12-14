@@ -1,3 +1,4 @@
+import os
 import pickle
 import numpy as np
 import warnings
@@ -9,10 +10,9 @@ warnings.filterwarnings("ignore", message="X does not have valid feature names")
 with open('linear_regression_model.pkl', 'rb') as file:
     loaded_model = pickle.load(file)
 
-# Ask user for input (study hours)
-#new_data = float(input("Enter the number of study hours: "))
 # Reshape the input to a 2D array (needed by the model)
-new_data = np.array([[7.0]])  # Convert to a 2D array with shape (1, 1)
+study_hours = float(os.getenv("STUDY_HOURS", "7.0"))
+new_data = np.array([[study_hours]])
 
 # Predict the score using the loaded model
 predicted_score = loaded_model.predict(new_data)
